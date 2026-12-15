@@ -1119,6 +1119,13 @@ document.getElementById('ctOpen').addEventListener('click', ()=>{
     rows.push([`Tensile shear strength (${pk.replace('-','/')}) MPa`, p=>(p.tensileShear && p.tensileShear[pk]!==undefined) ? p.tensileShear[pk] : '—']);
   });
 
+  // 박리강도(Peel resistance): 비교 대상 중 하나라도 값이 있는 소재조합만 행으로 추가
+  const peelKeys = new Set();
+  prods.forEach(p=>{ Object.keys(p.peel||{}).forEach(k=>peelKeys.add(k)); });
+  Array.from(peelKeys).sort().forEach(pk=>{
+    rows.push([`Peel resistance (${pk.replace('-','/')}) N/cm`, p=>(p.peel && p.peel[pk]!==undefined) ? p.peel[pk] : '—']);
+  });
+
   // 엑셀 내보내기용은 <br> 대신 줄바꿈(\n) 문자를 쓰고, 화면 표시용은 <br>을 씀
   rows.push(['Packaging options',
     p=>{
